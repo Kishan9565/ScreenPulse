@@ -1,0 +1,116 @@
+# ==============================
+# Android Studio / IntelliJ
+# ==============================
+
+*.iml
+.idea/
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+
+# ==============================
+# Gradle
+# ==============================
+
+.gradle/
+build/
+**/build/
+
+# ==============================
+# Local configuration
+# ==============================
+
+local.properties
+
+# ==============================
+# Android build / native
+# ==============================
+
+.cxx/
+.externalNativeBuild/
+
+# ==============================
+# Captures
+# ==============================
+
+captures/
+
+# ==============================
+# OS generated files
+# ==============================
+
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Kotlin
+# ==============================
+
+*.class
+
+# ==============================
+# Generated files
+# ==============================
+
+gen/
+out/
+
+# ==============================
+# Logs
+# ==============================
+
+*.log
+
+# ==============================
+# APK / AAB
+# ==============================
+
+*.apk
+*.ap_
+*.aab
+
+# ==============================
+# Signing / Keystore
+# ==============================
+
+*.jks
+*.keystore
+
+# ==============================
+# Environment / Secrets
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Firebase / Google Services
+# ==============================
+
+# Uncomment ONLY if your google-services.json
+# contains project-specific credentials that you
+# don't want in the repository.
+#
+# google-services.json
+
+# ==============================
+# Temporary files
+# ==============================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ==============================
+# Crash / profiling
+# ==============================
+
+*.hprof
+
+# ==============================
+# Machine-specific files
+# ==============================
+
+.externalNativeBuild/
