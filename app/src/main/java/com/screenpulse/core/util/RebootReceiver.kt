@@ -9,6 +9,7 @@ import com.screenpulse.data.preferences.UserPreferencesManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -22,22 +23,28 @@ class RebootReceiver : BroadcastReceiver() {
     @Inject
     lateinit var permissionManager: PermissionManager
 
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED || 
             intent.action == "android.intent.action.QUICKBOOT_POWERON") {
             
-            val scope = CoroutineScope(Dispatchers.IO)
+            val pendingResult = goAsync()
             scope.launch {
-                val enabled = preferencesManager.monitoringEnabled.first()
-                if (enabled && permissionManager.hasUsageAccess()) {
-                    val serviceIntent = Intent(context, MonitoringService::class.java).apply {
-                        action = MonitoringService.ACTION_START
+                try {
+                    val enabled = preferencesManager.monitoringEnabled.first()
+                    if (enabled && permissionManager.hasUsageAccess()) {
+                        val serviceIntent = Intent(context, MonitoringService::class.java).apply {
+                            action = MonitoringService.ACTION_START
+                        }
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            context.startForegroundService(serviceIntent)
+                        } else {
+                            context.startService(serviceIntent)
+                        }
                     }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        context.startForegroundService(serviceIntent)
-                    } else {
-                        context.startService(serviceIntent)
-                    }
+                } finally {
+                    pendingResult.finish()
                 }
             }
         }

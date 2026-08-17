@@ -7,4 +7,9 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ScreenPulse Branding Colors -->
+    <color name="primary_accent">#7C4DFF</color>
+    <color name="secondary_accent">#00B0FF</color>
+    <color name="dark_background">#0F0F0F</color>
 </resources>

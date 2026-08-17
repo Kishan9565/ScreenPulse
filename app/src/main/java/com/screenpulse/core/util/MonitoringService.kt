@@ -61,7 +61,7 @@ class MonitoringService : Service() {
     private val warnedPackages = mutableSetOf<String>()
 
     private var unknownStateCount = 0
-    private val MAX_UNKNOWN_STATE_TOLERANCE = 2 // ~2 seconds
+    private val MAX_UNKNOWN_STATE_TOLERANCE = 4 // Increased tolerance to ~4 seconds for stability
 
     companion object {
         private val _isRunning = MutableStateFlow(false)
@@ -150,6 +150,7 @@ class MonitoringService : Service() {
                             widgetUpdater.update()
                         }
                     }
+                    // Keep the current session alive temporarily during gaps
                 }
 
                 overlayManager.updateOverlay(sessionManager.activeSession.value)

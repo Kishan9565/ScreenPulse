@@ -3,6 +3,7 @@ package com.screenpulse.core.permissions
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -41,7 +42,12 @@ class PermissionManager @Inject constructor(
     }
 
     fun getOverlayPermissionIntent(): Intent {
-        return Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
+        return Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:${context.packageName}")
+        ).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
     }
 
     fun getNotificationPermissionStatus(): Boolean {

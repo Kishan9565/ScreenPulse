@@ -80,9 +80,17 @@ fun MainScreen() {
             modifier = Modifier.padding(if (showBottomBar) innerPadding else PaddingValues(0.dp))
         ) {
             composable(Screen.Dashboard.route) { 
-                DashboardScreen(onAppClick = { pkg -> 
-                    navController.navigate(Screen.AppDetails.createRoute(pkg))
-                }) 
+                DashboardScreen(
+                    onAppClick = { pkg -> 
+                        navController.navigate(Screen.AppDetails.createRoute(pkg))
+                    },
+                    onSetGoalClick = {
+                        navController.navigate(Screen.Settings.route)
+                    },
+                    onStartFocusClick = {
+                        navController.navigate(Screen.Focus.route)
+                    }
+                )
             }
             composable(Screen.Usage.route) { 
                 UsageScreen(onAppClick = { pkg ->

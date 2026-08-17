@@ -1,19 +1,18 @@
 package com.screenpulse.presentation.dashboard
 
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -28,6 +27,8 @@ import java.util.*
 @Composable
 fun DashboardScreen(
     onAppClick: (String) -> Unit,
+    onSetGoalClick: () -> Unit,
+    onStartFocusClick: () -> Unit,
     viewModel: DashboardViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -77,7 +78,15 @@ fun DashboardScreen(
                         context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                     },
                     onGrantOverlay = {
-                        context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+                        val intent = Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:${context.packageName}")
+                        )
+                        try {
+                            context.startActivity(intent)
+                        } catch (e: Exception) {
+                            context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+                        }
                     }
                 )
             }
@@ -117,8 +126,16 @@ fun DashboardScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    ActionCard(title = "Set Goal", modifier = Modifier.weight(1f))
-                    ActionCard(title = "Start Focus", modifier = Modifier.weight(1f))
+                    ActionCard(
+                        title = "Set Goal", 
+                        modifier = Modifier.weight(1f),
+                        onClick = onSetGoalClick
+                    )
+                    ActionCard(
+                        title = "Start Focus", 
+                        modifier = Modifier.weight(1f),
+                        onClick = onStartFocusClick
+                    )
                 }
             }
             
@@ -419,9 +436,13 @@ fun EmptyStateCard(message: String) {
 }
 
 @Composable
-fun ActionCard(title: String, modifier: Modifier = Modifier) {
+fun ActionCard(
+    title: String, 
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     ScreenPulseCard(
-        modifier = modifier,
+        modifier = modifier.clickable { onClick() },
         containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     ) {
         Box(
